@@ -1,0 +1,389 @@
+{
+  "country_level": [
+    {
+      "pair": "wdi vs owid",
+      "matched_countries": 207,
+      "only_in_wdi": [
+        {
+          "iso3": "ASM",
+          "name": "American Samoa"
+        },
+        {
+          "iso3": "CHI",
+          "name": "Channel Islands"
+        },
+        {
+          "iso3": "CYM",
+          "name": "Cayman Islands"
+        },
+        {
+          "iso3": "GIB",
+          "name": "Gibraltar"
+        },
+        {
+          "iso3": "GUM",
+          "name": "Guam"
+        },
+        {
+          "iso3": "IMN",
+          "name": "Isle of Man"
+        },
+        {
+          "iso3": "MAF",
+          "name": "Saint Martin"
+        },
+        {
+          "iso3": "MNP",
+          "name": "Northern Mariana Islands"
+        },
+        {
+          "iso3": "PRI",
+          "name": "Puerto Rico"
+        },
+        {
+          "iso3": "VIR",
+          "name": "United States Virgin Islands"
+        }
+      ],
+      "only_in_owid": [
+        {
+          "iso3": "AIA",
+          "name": "Anguilla"
+        },
+        {
+          "iso3": "ATA",
+          "name": "Antarctica"
+        },
+        {
+          "iso3": "BES",
+          "name": "Caribbean Netherlands"
+        },
+        {
+          "iso3": "COK",
+          "name": "Cook Islands"
+        },
+        {
+          "iso3": "CXR",
+          "name": "Christmas Island"
+        },
+        {
+          "iso3": "GLP",
+          "name": "Guadeloupe"
+        },
+        {
+          "iso3": "GUF",
+          "name": "French Guiana"
+        },
+        {
+          "iso3": "MSR",
+          "name": "Montserrat"
+        },
+        {
+          "iso3": "MTQ",
+          "name": "Martinique"
+        },
+        {
+          "iso3": "MYT",
+          "name": "Mayotte"
+        },
+        {
+          "iso3": "NIU",
+          "name": "Niue"
+        },
+        {
+          "iso3": "REU",
+          "name": "Réunion"
+        },
+        {
+          "iso3": "SHN",
+          "name": "Saint Helena, Ascension and Tristan da Cunha"
+        },
+        {
+          "iso3": "SPM",
+          "name": "Saint Pierre and Miquelon"
+        },
+        {
+          "iso3": "TWN",
+          "name": "Taiwan"
+        },
+        {
+          "iso3": "VAT",
+          "name": "Vatican City"
+        },
+        {
+          "iso3": "WLF",
+          "name": "Wallis and Futuna"
+        }
+      ]
+    },
+    {
+      "pair": "wdi vs rest",
+      "matched_countries": 216,
+      "only_in_wdi": [
+        {
+          "iso3": "CHI",
+          "name": "Channel Islands"
+        }
+      ],
+      "only_in_rest": [
+        {
+          "iso3": "AIA",
+          "name": "Anguilla"
+        },
+        {
+          "iso3": "ALA",
+          "name": "Åland Islands"
+        },
+        {
+          "iso3": "ATA",
+          "name": "Antarctica"
+        },
+        {
+          "iso3": "ATF",
+          "name": "French Southern and Antarctic Lands"
+        },
+        {
+          "iso3": "BES",
+          "name": "Caribbean Netherlands"
+        },
+        {
+          "iso3": "BLM",
+          "name": "Saint Barthélemy"
+        },
+        {
+          "iso3": "BVT",
+          "name": "Bouvet Island"
+        },
+        {
+          "iso3": "CCK",
+          "name": "Cocos (Keeling) Islands"
+        },
+        {
+          "iso3": "COK",
+          "name": "Cook Islands"
+        },
+        {
+          "iso3": "CXR",
+          "name": "Christmas Island"
+        },
+        {
+          "iso3": "ESH",
+          "name": "Western Sahara"
+        },
+        {
+          "iso3": "FLK",
+          "name": "Falkland Islands"
+        },
+        {
+          "iso3": "GGY",
+          "name": "Guernsey"
+        },
+        {
+          "iso3": "GLP",
+          "name": "Guadeloupe"
+        },
+        {
+          "iso3": "GUF",
+          "name": "French Guiana"
+        },
+        {
+          "iso3": "HMD",
+          "name": "Heard Island and McDonald Islands"
+        },
+        {
+          "iso3": "IOT",
+          "name": "British Indian Ocean Territory"
+        },
+        {
+          "iso3": "JEY",
+          "name": "Jersey"
+        },
+        {
+          "iso3": "MSR",
+          "name": "Montserrat"
+        },
+        {
+          "iso3": "MTQ",
+          "name": "Martinique"
+        },
+        {
+          "iso3": "MYT",
+          "name": "Mayotte"
+        },
+        {
+          "iso3": "NFK",
+          "name": "Norfolk Island"
+        },
+        {
+          "iso3": "NIU",
+          "name": "Niue"
+        },
+        {
+          "iso3": "PCN",
+          "name": "Pitcairn Islands"
+        },
+        {
+          "iso3": "REU",
+          "name": "Réunion"
+        },
+        {
+          "iso3": "SGS",
+          "name": "South Georgia"
+        },
+        {
+          "iso3": "SHN",
+          "name": "Saint Helena, Ascension and Tristan da Cunha"
+        },
+        {
+          "iso3": "SJM",
+          "name": "Svalbard and Jan Mayen"
+        },
+        {
+          "iso3": "SPM",
+          "name": "Saint Pierre and Miquelon"
+        },
+        {
+          "iso3": "TKL",
+          "name": "Tokelau"
+        },
+        {
+          "iso3": "TWN",
+          "name": "Taiwan"
+        },
+        {
+          "iso3": "UMI",
+          "name": "United States Minor Outlying Islands"
+        },
+        {
+          "iso3": "VAT",
+          "name": "Vatican City"
+        },
+        {
+          "iso3": "WLF",
+          "name": "Wallis and Futuna"
+        }
+      ]
+    },
+    {
+      "pair": "owid vs rest",
+      "matched_countries": 224,
+      "only_in_owid": [],
+      "only_in_rest": [
+        {
+          "iso3": "ALA",
+          "name": "Åland Islands"
+        },
+        {
+          "iso3": "ASM",
+          "name": "American Samoa"
+        },
+        {
+          "iso3": "ATF",
+          "name": "French Southern and Antarctic Lands"
+        },
+        {
+          "iso3": "BLM",
+          "name": "Saint Barthélemy"
+        },
+        {
+          "iso3": "BVT",
+          "name": "Bouvet Island"
+        },
+        {
+          "iso3": "CCK",
+          "name": "Cocos (Keeling) Islands"
+        },
+        {
+          "iso3": "CYM",
+          "name": "Cayman Islands"
+        },
+        {
+          "iso3": "ESH",
+          "name": "Western Sahara"
+        },
+        {
+          "iso3": "FLK",
+          "name": "Falkland Islands"
+        },
+        {
+          "iso3": "GGY",
+          "name": "Guernsey"
+        },
+        {
+          "iso3": "GIB",
+          "name": "Gibraltar"
+        },
+        {
+          "iso3": "GUM",
+          "name": "Guam"
+        },
+        {
+          "iso3": "HMD",
+          "name": "Heard Island and McDonald Islands"
+        },
+        {
+          "iso3": "IMN",
+          "name": "Isle of Man"
+        },
+        {
+          "iso3": "IOT",
+          "name": "British Indian Ocean Territory"
+        },
+        {
+          "iso3": "JEY",
+          "name": "Jersey"
+        },
+        {
+          "iso3": "MAF",
+          "name": "Saint Martin"
+        },
+        {
+          "iso3": "MNP",
+          "name": "Northern Mariana Islands"
+        },
+        {
+          "iso3": "NFK",
+          "name": "Norfolk Island"
+        },
+        {
+          "iso3": "PCN",
+          "name": "Pitcairn Islands"
+        },
+        {
+          "iso3": "PRI",
+          "name": "Puerto Rico"
+        },
+        {
+          "iso3": "SGS",
+          "name": "South Georgia"
+        },
+        {
+          "iso3": "SJM",
+          "name": "Svalbard and Jan Mayen"
+        },
+        {
+          "iso3": "TKL",
+          "name": "Tokelau"
+        },
+        {
+          "iso3": "UMI",
+          "name": "United States Minor Outlying Islands"
+        },
+        {
+          "iso3": "VIR",
+          "name": "United States Virgin Islands"
+        }
+      ]
+    }
+  ],
+  "row_level_country_years": {
+    "wdi_rows": 3038,
+    "owid_rows": 3136,
+    "wdi_rows_without_owid_match": 140,
+    "owid_rows_without_wdi_match": 238
+  },
+  "excluded_aggregates": {
+    "wdi_aggregate_codes": 48,
+    "owid_aggregate_rows_in_years": 490
+  }
+}

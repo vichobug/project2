@@ -1,0 +1,24 @@
+{
+  "dataset": "owid_co2",
+  "source_system": "postgres",
+  "source_object": "owid_co2",
+  "extract_started_at": "2026-12-15T01:16:19+00:00",
+  "extract_finished_at": "2026-12-15T01:16:25+00:00",
+  "date_loaded": "2026-12-14",
+  "files": [
+    {
+      "key": "raw/owid_co2/2026-12-14/owid_co2.csv.gz",
+      "format": "csv.gz",
+      "bytes": 14162814,
+      "sha256": "f16f44be7557b5baed6c8c4c3978ce4cec749f853ff54808c82bef2c602e7442",
+      "rows": 56269
+    }
+  ],
+  "row_count": 56269,
+  "source_row_count": 56269,
+  "baseline_row_count": 56269,
+  "matches_source": true,
+  "matches_baseline": true,
+  "upload_verified": true,
+  "objects_replaced_from_earlier_run_today": 2
+}

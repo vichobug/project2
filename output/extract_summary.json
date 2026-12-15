@@ -1,0 +1,33 @@
+{
+  "date_loaded": "2026-12-14",
+  "datasets": {
+    "wdi": {
+      "row_count": 398468,
+      "baseline_row_count": 398468,
+      "matches_baseline": true,
+      "upload_verified": true,
+      "objects_in_folder": 2
+    },
+    "wdi_country": {
+      "row_count": 265,
+      "baseline_row_count": 265,
+      "matches_baseline": true,
+      "upload_verified": true,
+      "objects_in_folder": 2
+    },
+    "owid_co2": {
+      "row_count": 56269,
+      "baseline_row_count": 56269,
+      "matches_baseline": true,
+      "upload_verified": true,
+      "objects_in_folder": 2
+    },
+    "rest_countries": {
+      "row_count": 254,
+      "baseline_row_count": 254,
+      "matches_baseline": true,
+      "upload_verified": true,
+      "objects_in_folder": 2
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dataset": "wdi",
+  "source_system": "postgres",
+  "source_object": "wdi_data",
+  "extract_started_at": "2026-12-15T01:15:52+00:00",
+  "extract_finished_at": "2026-12-15T01:16:18+00:00",
+  "date_loaded": "2026-12-14",
+  "files": [
+    {
+      "key": "raw/wdi/2026-12-14/wdi_data.csv.gz",
+      "format": "csv.gz",
+      "bytes": 68414988,
+      "sha256": "3fb05b7e867a00786f3b4e4c91d3ef22a1f92695e10e54ebf9d6070dbaabf059",
+      "rows": 398468
+    }
+  ],
+  "row_count": 398468,
+  "source_row_count": 398468,
+  "baseline_row_count": 398468,
+  "matches_source": true,
+  "matches_baseline": true,
+  "upload_verified": true,
+  "objects_replaced_from_earlier_run_today": 2
+}

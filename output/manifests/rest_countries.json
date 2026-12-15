@@ -1,0 +1,24 @@
+{
+  "dataset": "rest_countries",
+  "source_system": "mongodb",
+  "source_object": "countries",
+  "extract_started_at": "2026-12-15T01:16:25+00:00",
+  "extract_finished_at": "2026-12-15T01:16:25+00:00",
+  "date_loaded": "2026-12-14",
+  "files": [
+    {
+      "key": "raw/rest_countries/2026-12-14/rest_countries.jsonl",
+      "format": "jsonl",
+      "bytes": 1631753,
+      "sha256": "6c2e099fcfada8c5d23d2b4483593491dfbc571d8e19571d789b94def7986400",
+      "rows": 254
+    }
+  ],
+  "row_count": 254,
+  "source_row_count": 254,
+  "baseline_row_count": 254,
+  "matches_source": true,
+  "matches_baseline": true,
+  "upload_verified": true,
+  "objects_replaced_from_earlier_run_today": 2
+}

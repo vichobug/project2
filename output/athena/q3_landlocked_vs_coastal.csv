@@ -1,0 +1,9 @@
+income_group,geography,n_countries,avg_co2_kg_per_usd,pooled_co2_kg_per_usd,avg_co2_per_capita_t
+High income,Coastal,64,0.32,0.238,8.64
+High income,Landlocked,7,0.19,0.138,6.13
+Low income,Coastal,9,0.267,0.239,0.18
+Low income,Landlocked,11,0.256,0.222,0.16
+Lower middle income,Coastal,36,0.464,0.708,0.99
+Lower middle income,Landlocked,11,0.651,0.723,1.5
+Upper middle income,Coastal,47,0.53,0.636,3.38
+Upper middle income,Landlocked,12,0.91,1.02,5.92

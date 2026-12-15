@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2026-12-15T01:15:50+00:00",
+  "datasets": {
+    "wdi": {
+      "source_system": "postgres",
+      "object": "wdi_data",
+      "rows": 398468,
+      "source_file": "wdi_data.csv",
+      "source_file_rows": 398468,
+      "loaded_completely": true
+    },
+    "wdi_country": {
+      "source_system": "postgres",
+      "object": "wdi_country",
+      "rows": 265,
+      "source_file": "wdi_country.csv",
+      "source_file_rows": 265,
+      "loaded_completely": true
+    },
+    "owid_co2": {
+      "source_system": "postgres",
+      "object": "owid_co2",
+      "rows": 56269,
+      "source_file": "owid-co2-data.csv",
+      "source_file_rows": 56269,
+      "loaded_completely": true
+    },
+    "rest_countries": {
+      "source_system": "mongodb",
+      "object": "countries",
+      "rows": 254,
+      "source_file": "rest_countries.json",
+      "source_file_rows": 254,
+      "loaded_completely": true
+    }
+  }
+}

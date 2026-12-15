@@ -1,0 +1,30 @@
+{
+  "engine": "athena",
+  "sources": {
+    "country_year_profile": "ds4300_curated.country_year_profile",
+    "subregion_decoupling": "ds4300_curated.subregion_decoupling"
+  },
+  "queries": [
+    {
+      "query": "q1_subregion_decoupling",
+      "engine": "athena",
+      "saved_query": true,
+      "view": "failed: Athena FAILED: floci-duck execute returned HTTP 400: {\"status\":\"error\",\"message\":\"CREATE statements are not allowed in this request\"}",
+      "rows": 24
+    },
+    {
+      "query": "q2_top_carbon_intensity_by_income",
+      "engine": "athena",
+      "saved_query": true,
+      "view": "failed: Athena FAILED: floci-duck execute returned HTTP 400: {\"status\":\"error\",\"message\":\"CREATE statements are not allowed in this request\"}",
+      "rows": 20
+    },
+    {
+      "query": "q3_landlocked_vs_coastal",
+      "engine": "athena",
+      "saved_query": true,
+      "view": "failed: Athena FAILED: floci-duck execute returned HTTP 400: {\"status\":\"error\",\"message\":\"CREATE statements are not allowed in this request\"}",
+      "rows": 8
+    }
+  ]
+}

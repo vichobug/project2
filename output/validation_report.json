@@ -1,0 +1,100 @@
+{
+  "layers": [
+    {
+      "dataset": "wdi",
+      "source_rows": 398468,
+      "raw_rows": 398468,
+      "clean_table": "wdi_indicators",
+      "clean_rows": 40255,
+      "notes": "kept 798 rows for 3 indicators; unpivoted to 52,668 country-indicator-year rows; dropped 12,413 empty cells"
+    },
+    {
+      "dataset": "wdi_country",
+      "source_rows": 265,
+      "raw_rows": 265,
+      "clean_table": "wdi_country",
+      "clean_rows": 265,
+      "notes": "aggregates flagged: 48"
+    },
+    {
+      "dataset": "owid_co2",
+      "source_rows": 56269,
+      "raw_rows": 56269,
+      "clean_table": "owid_co2",
+      "clean_rows": 56269,
+      "notes": "aggregates flagged: 7,788"
+    },
+    {
+      "dataset": "rest_countries",
+      "source_rows": 254,
+      "raw_rows": 254,
+      "clean_table": "countries",
+      "clean_rows": 250,
+      "notes": "null keys dropped: 4"
+    }
+  ],
+  "curated": [
+    {
+      "table": "country_year_profile",
+      "rows": 2898
+    },
+    {
+      "table": "subregion_decoupling",
+      "rows": 24
+    }
+  ],
+  "key_checks": {
+    "curated.country_year_profile (iso3, year)": {
+      "rows": 2898,
+      "null_keys": {
+        "iso3": 0,
+        "year": 0
+      },
+      "duplicate_keys": 0,
+      "passed": true
+    },
+    "curated.subregion_decoupling (subregion)": {
+      "rows": 24,
+      "null_keys": {
+        "subregion": 0
+      },
+      "duplicate_keys": 0,
+      "passed": true
+    },
+    "clean.countries (iso3)": {
+      "rows": 250,
+      "null_keys": {
+        "iso3": 0
+      },
+      "duplicate_keys": 0,
+      "passed": true
+    },
+    "clean.wdi_country (iso3)": {
+      "rows": 265,
+      "null_keys": {
+        "iso3": 0
+      },
+      "duplicate_keys": 0,
+      "passed": true
+    },
+    "clean.wdi_indicators (iso3, indicator_code, year)": {
+      "rows": 40255,
+      "null_keys": {
+        "iso3": 0,
+        "indicator_code": 0,
+        "year": 0
+      },
+      "duplicate_keys": 0,
+      "passed": true
+    },
+    "clean.owid_co2 countries only (iso3, year)": {
+      "rows": 48481,
+      "null_keys": {
+        "iso3": 0,
+        "year": 0
+      },
+      "duplicate_keys": 0,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,25 @@
+subregion,n_countries,gdp_per_capita_start_usd,gdp_per_capita_end_usd,gdp_per_capita_change_pct,co2_per_capita_start_t,co2_per_capita_end_t,co2_per_capita_change_pct,decoupled
+Northern Europe,11,43517.0,51382.0,18.1,8.16,4.7,-42.4,true
+Western Europe,6,40219.0,45681.0,13.6,8.55,5.77,-32.5,true
+Southern Europe,7,27745.0,30088.0,8.4,6.77,4.76,-29.8,true
+Australia and New Zealand,2,50752.0,58708.0,15.7,16.67,13.09,-21.5,true
+Caribbean,17,5847.0,6827.0,16.8,3.38,2.67,-21.2,true
+North America,5,41161.0,49883.0,21.2,14.61,11.73,-19.7,true
+Central Europe,6,15865.0,21680.0,36.7,8.48,6.86,-19.1,true
+Southeast Europe,9,6734.0,10505.0,56.0,4.77,4.43,-7.0,true
+South America,12,8073.0,8628.0,6.9,2.75,2.58,-6.0,true
+Central Asia,5,3856.0,5781.0,49.9,6.64,6.39,-3.8,true
+Northern Africa,6,3382.0,3557.0,5.2,2.29,2.26,-1.2,true
+Middle Africa,9,1358.0,1235.0,-9.1,0.4,0.28,-30.1,false
+Southern Africa,6,4816.0,4786.0,-0.6,6.69,5.32,-20.5,false
+Eastern Europe,4,7025.0,8641.0,23.0,9.9,10.02,1.2,false
+Western Africa,16,1678.0,1820.0,8.4,0.48,0.49,1.9,false
+Polynesia,4,11346.0,12015.0,5.9,2.15,2.23,3.6,false
+Western Asia,15,12421.0,16007.0,28.9,8.07,8.52,5.7,false
+Micronesia,5,3104.0,3623.0,16.7,1.85,2.08,12.3,false
+Central America,7,4332.0,5849.0,35.0,1.09,1.36,25.0,false
+Eastern Asia,6,8922.0,15385.0,72.4,6.91,8.73,26.2,false
+Melanesia,4,2372.0,2727.0,15.0,0.67,0.87,30.2,false
+South-Eastern Asia,11,3269.0,4891.0,49.6,1.97,2.8,42.4,false
+Southern Asia,9,1394.0,2247.0,61.3,1.41,2.08,47.3,false
+Eastern Africa,14,708.0,980.0,38.4,0.14,0.23,61.8,false

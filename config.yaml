@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------------------
+# Central settings for every pipeline step.
+# Every script reads this file, so change values here, not in the code.
+# ---------------------------------------------------------------------------
+project: ds4300-p2
+bucket: ds4300-p2
+
+# Floci = local AWS emulator (S3, Glue, Athena) running in docker compose.
+# Credentials can be any non-empty value; nothing touches a real AWS account.
+aws:
+  endpoint: http://floci:4566
+  region: us-east-1
+  access_key: test
+  secret_key: test
+
+# Source systems (Step 2)
+postgres: {host: postgres, port: 5432, user: ds4300, password: ds4300, database: source}
+mongo: {uri: "mongodb://mongo:27017", database: source}
+
+# Where bootstrap downloads the raw data from. Downloads are cached in ./data,
+# so each source is only requested once (the "don't spam the sources" rule).
+sources:
+  wdi_zip_url: https://databank.worldbank.org/data/download/WDI_CSV.zip
+  owid_co2_url: https://owid-public.owid.io/data/co2/owid-co2-data.csv
+  rest_countries_url: https://api.restcountries.com/countries/v5
+  rest_countries_page_size: 100
+
+# The four source objects that get extracted to the bronze layer (Step 3).
+# object = Postgres table or Mongo collection. file = name of the file in S3.
+datasets:
+  wdi:            {source_system: postgres, object: wdi_data,    file: wdi_data.csv.gz}
+  wdi_country:    {source_system: postgres, object: wdi_country, file: wdi_country.csv.gz}
+  owid_co2:       {source_system: postgres, object: owid_co2,    file: owid_co2.csv.gz}
+  rest_countries: {source_system: mongodb,  object: countries,   file: rest_countries.jsonl}
+
+# What the business questions need (Steps 4-5)
+analysis:
+  start_year: 2010
+  end_year: 2023
+  # WDI indicator code -> column name in the curated table
+  wdi_indicators:
+    NY.GDP.PCAP.KD: gdp_per_capita_usd      # GDP per capita, constant 2015 US$
+    SP.POP.TOTL: population                 # total population
+    EG.FEC.RNEW.ZS: renewable_share_pct     # renewable share of final energy use, %
+  # OWID columns kept in the clean table
+  owid_columns: [country, year, iso_code, population, gdp, co2, co2_per_capita, co2_per_gdp, share_global_co2]
+  # Codes that mean the same country but differ between sources
+  iso3_crosswalk:
+    OWID_KOS: XKX   # OWID's code for Kosovo -> World Bank's code
+    UNK: XKX        # older REST Countries code for Kosovo -> World Bank's code
+  # OWID leaves some real countries' iso_code empty (Kosovo in the current file).
+  # When the code is empty, look the country name up here instead.
+  owid_name_crosswalk:
+    Kosovo: XKX
+  # Countries followed through every layer for the by-hand trace (Step 6)
+  trace_countries: [USA, CHL, DEU]
+
+# Iceberg lakehouse (Steps 4-5)
+lakehouse:
+  catalog: lake
+  # hadoop = Iceberg keeps table metadata in S3 next to the data (most reliable on Floci).
+  # glue   = Iceberg writes table metadata straight into Floci's Glue catalog.
+  catalog_type: hadoop
+  # s3:// (not s3a://) so the file paths inside Iceberg metadata are readable by
+  # Floci's Athena engine (DuckDB). Spark maps s3:// to the same S3A connector.
+  warehouse: s3://ds4300-p2/warehouse
+  clean_namespace: clean
+  curated_namespace: curated
+
+# Serving (Step 7)
+serving:
+  glue_database: ds4300_curated
+  athena_output: s3://ds4300-p2/athena-results/
+  athena_workgroup: primary

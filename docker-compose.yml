@@ -1,0 +1,90 @@
+# `docker compose up` runs the whole pipeline (Step 6 requirement):
+#   floci + postgres + mongo  (long-running services)
+#   bootstrap -> extract_load -> spark_clean -> spark_curate -> validate -> serve_athena
+# Each step starts only after the previous one exits successfully.
+name: ds4300-p2
+
+x-pipeline: &pipeline
+  build: ./pipeline
+  image: ds4300-p2-pipeline:latest
+  working_dir: /app
+  environment:
+    AWS_ACCESS_KEY_ID: test
+    AWS_SECRET_ACCESS_KEY: test
+    AWS_REGION: us-east-1
+    AWS_DEFAULT_REGION: us-east-1
+    TZ: America/New_York
+    REST_COUNTRIES_API_KEY: ${REST_COUNTRIES_API_KEY:-rc_live_demo}
+    RUN_DATE: ${RUN_DATE:-}
+    SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-3g}
+  volumes:
+    - ./config.yaml:/app/config.yaml:ro
+    - ./pipeline:/app/pipeline:ro
+    - ./sql:/app/sql:ro
+    - ./data:/app/data            # cached downloads (gitignored)
+    - ./snapshots:/app/snapshots  # REST Countries snapshot (committed)
+    - ./output:/app/output        # counts, manifests, trace, query results for the report
+
+services:
+  # ---------------------------------------------------- infrastructure
+  floci:                      # local AWS: S3, Glue Data Catalog, Athena
+    image: floci/floci:latest
+    ports: ["4566:4566"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # Floci starts its Athena (DuckDB) helper container
+
+  postgres:                   # source system for the tabular CSVs (WDI, OWID)
+    image: postgres:16
+    environment: {POSTGRES_USER: ds4300, POSTGRES_PASSWORD: ds4300, POSTGRES_DB: source}
+    ports: ["5433:5432"]      # 5433 on your laptop, in case you already run Postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ds4300 -d source"]
+      interval: 3s
+      retries: 40
+
+  mongo:                      # source system for the nested JSON (REST Countries)
+    image: mongo:7
+    ports: ["27018:27017"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 40
+
+  # ---------------------------------------------------- pipeline steps
+  bootstrap:                  # Step 2
+    <<: *pipeline
+    command: python pipeline/bootstrap.py
+    depends_on:
+      postgres: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+
+  extract_load:               # Step 3 (bronze)
+    <<: *pipeline
+    command: python pipeline/extract_load.py
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      floci: {condition: service_started}
+
+  spark_clean:                # Step 4 (silver)
+    <<: *pipeline
+    command: python pipeline/spark_clean.py
+    depends_on:
+      extract_load: {condition: service_completed_successfully}
+
+  spark_curate:               # Step 5 (gold)
+    <<: *pipeline
+    command: python pipeline/spark_curate.py
+    depends_on:
+      spark_clean: {condition: service_completed_successfully}
+
+  validate:                   # Step 6
+    <<: *pipeline
+    command: python pipeline/validate.py
+    depends_on:
+      spark_curate: {condition: service_completed_successfully}
+
+  serve_athena:               # Step 7
+    <<: *pipeline
+    command: python pipeline/serve_athena.py
+    depends_on:
+      validate: {condition: service_completed_successfully}

@@ -1,0 +1,44 @@
+{
+  "wdi_indicators": {
+    "source_dataset": "wdi",
+    "manifest_rows": 398468,
+    "raw_rows": 398468,
+    "rows_for_selected_indicators": 798,
+    "unpivoted_rows": 52668,
+    "empty_cells_dropped": 12413,
+    "duplicates_removed": 0,
+    "clean_rows": 40255
+  },
+  "wdi_country": {
+    "source_dataset": "wdi_country",
+    "manifest_rows": 265,
+    "raw_rows": 265,
+    "null_keys_dropped": 0,
+    "duplicates_removed": 0,
+    "aggregates_flagged": 48,
+    "clean_rows": 265
+  },
+  "owid_co2": {
+    "source_dataset": "owid_co2",
+    "manifest_rows": 56269,
+    "raw_rows": 56269,
+    "exact_duplicates_removed": 0,
+    "key_duplicates_removed": 0,
+    "aggregates_flagged": 7788,
+    "clean_rows": 56269
+  },
+  "countries": {
+    "source_dataset": "rest_countries",
+    "manifest_rows": 254,
+    "raw_rows": 254,
+    "null_keys_dropped": 4,
+    "duplicates_removed": 0,
+    "clean_rows": 250,
+    "child_rows": {
+      "countries_borders": 648,
+      "countries_languages": 417,
+      "countries_currencies": 268,
+      "countries_memberships": 3500
+    }
+  }
+}
